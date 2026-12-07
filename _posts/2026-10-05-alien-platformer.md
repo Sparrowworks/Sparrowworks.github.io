@@ -10,7 +10,7 @@ featured_order: 2
 
 description: A simple speedrunning platformer made in Godot!
 image:
-  path: https://img.itch.zone/aW1hZ2UvMTY5ODAwNC8zMDYyMTc2MS5wbmc=/original/hcbOoi.png
+  path: https://img.itch.zone/aW1hZ2UvMTY5ODAwNC8zMzQ2MzkwMC5wbmc=/original/EbsvH%2F.png
 ---
 
 ## Game Description
