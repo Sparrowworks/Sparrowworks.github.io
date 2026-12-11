@@ -17,7 +17,10 @@ Welcome to Brick Breaker - a clone of one of the most beloved games ever - Arkan
 
 ## Play The Game
 Our game is available to play on itch.io. A widget will appear below that will let you play the game (opens a new page):
-<iframe frameborder="0" src="https://itch.io/embed/1764809?bg_color=34343f&amp;fg_color=faf9f9&amp;link_color=ffffff&amp;border_color=696971" width="552" height="167"><a href="https://sparrowworks.itch.io/brick-breaker">Brick Breaker [v1.0.1] by Sparrowworks</a></iframe>
+<div class="embed-wrap">
+<iframe frameborder="0" data-src="https://itch.io/embed/1764809?bg_color=34343f&amp;fg_color=faf9f9&amp;link_color=ffffff&amp;border_color=696971" width="552" height="167"></iframe>
+<p class="embed-placeholder">This widget is hosted on itch.io and uses cookies. <a href="https://sparrowworks.itch.io/brick-breaker" target="_blank" rel="noopener">Open Brick Breaker on itch.io</a>, or accept cookies (see "Cookie settings" in the footer) to play it here.</p>
+</div>
 
 ## Game Screenshots
 

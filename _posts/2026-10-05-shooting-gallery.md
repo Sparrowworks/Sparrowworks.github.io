@@ -19,7 +19,10 @@ Relax and enjoy yourself with Shooting Gallery - and point and shoot game, where
 
 ## Play The Game
 Our game is available to download on itch.io. A widget will appear below that will let you download and play the game (opens a new page):
-<iframe frameborder="0" src="https://itch.io/embed/2070723?bg_color=fb922b&amp;fg_color=ffffff&amp;link_color=ffffff&amp;border_color=d97009" width="552" height="167"><a href="https://sparrowworks.itch.io/shooting-gallery">Shooting Gallery [REVAMPED] by Sparrowworks</a></iframe>
+<div class="embed-wrap">
+<iframe frameborder="0" data-src="https://itch.io/embed/2070723?bg_color=fb922b&amp;fg_color=ffffff&amp;link_color=ffffff&amp;border_color=d97009" width="552" height="167"></iframe>
+<p class="embed-placeholder">This widget is hosted on itch.io and uses cookies. <a href="https://sparrowworks.itch.io/shooting-gallery" target="_blank" rel="noopener">Open Shooting Gallery on itch.io</a>, or accept cookies (see "Cookie settings" in the footer) to play it here.</p>
+</div>
 
 ## Game Screenshots
 

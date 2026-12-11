@@ -1,0 +1,185 @@
+<style>
+  iframe[data-src] {
+    display: none;
+  }
+
+  #cookie-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.75);
+    padding: 1rem;
+  }
+  #cookie-box {
+    max-width: 440px;
+    width: 100%;
+    background: #fff;
+    color: #222;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    font-family: system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    #cookie-box {
+      background: #1e2327;
+      color: #eee;
+    }
+  }
+  #cookie-box h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+  }
+  #cookie-box p {
+    margin: 0 0 1rem;
+    line-height: 1.5;
+  }
+  #cookie-box a {
+    text-decoration: underline;
+  }
+  #cookie-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+  }
+  #cookie-actions button {
+    padding: 0.55rem 1.1rem;
+    border-radius: 8px;
+    border: 0;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  #cookie-accept {
+    background: #2a7ae2;
+    color: #fff;
+  }
+  #cookie-decline {
+    background: #888;
+    color: #fff;
+  }
+</style>
+
+<div id="cookie-overlay" role="dialog" aria-modal="true" aria-labelledby="cookie-title" style="display:none">
+  <div id="cookie-box">
+    <h2 id="cookie-title">🍪 Cookies</h2>
+    <p>
+      Hi there! We want to let you know that this site uses cookies. You can either accept or decline, and the site will
+      work either way. See our
+      <a href="{{ '/privacy/' | relative_url }}">Privacy Policy</a> for more details. You can also find the cookie
+      settings in the page's footer.
+    </p>
+    <div id="cookie-actions">
+      <button id="cookie-decline" type="button">Decline</button>
+      <button id="cookie-accept" type="button">Accept</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var KEY = 'cookie-consent';
+    var GA_ID = 'G-SJSR9NLY6S';
+    var overlay = document.getElementById('cookie-overlay');
+
+    function loadAnalytics() {
+      if (location.hostname !== 'sparrowworks.github.io') return;
+      if (window.__gaLoaded) return;
+      window.__gaLoaded = true;
+
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', GA_ID);
+    }
+
+    function loadEmbeds() {
+      var frames = document.querySelectorAll('iframe[data-src]');
+      for (var i = 0; i < frames.length; i++) {
+        frames[i].src = frames[i].getAttribute('data-src');
+        frames[i].removeAttribute('data-src');
+        var ph = frames[i].parentNode.querySelector('.embed-placeholder');
+        if (ph) ph.style.display = 'none';
+      }
+    }
+
+    function loadAccepted() {
+      try {
+        loadAnalytics();
+      } catch (err) {}
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadEmbeds);
+      } else {
+        loadEmbeds();
+      }
+    }
+
+    function clearAnalyticsCookies() {
+      var names = document.cookie.split(';');
+      for (var i = 0; i < names.length; i++) {
+        var name = names[i].split('=')[0].trim();
+        if (name === '_ga' || name.indexOf('_ga_') === 0) {
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=' + location.hostname;
+        }
+      }
+    }
+
+    var consent = null;
+    try {
+      consent = localStorage.getItem(KEY);
+    } catch (e) {}
+
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest ? e.target.closest('#cookie-settings') : null;
+      if (!link) return;
+      e.preventDefault();
+      window['ga-disable-' + GA_ID] = true;
+      clearAnalyticsCookies();
+      try {
+        localStorage.removeItem(KEY);
+      } catch (err) {}
+      location.reload();
+    });
+
+    if (consent === 'accepted') {
+      loadAccepted();
+      return;
+    }
+
+    if (consent === 'declined') return;
+
+    if (/^\/privacy\/?(index\.html)?$/.test(location.pathname)) return;
+
+    overlay.style.display = 'flex';
+    document.documentElement.style.overflow = 'hidden';
+
+    document.getElementById('cookie-accept').addEventListener('click', function () {
+      try {
+        localStorage.setItem(KEY, 'accepted');
+      } catch (e) {}
+      overlay.style.display = 'none';
+      document.documentElement.style.overflow = '';
+      loadAccepted();
+    });
+
+    document.getElementById('cookie-decline').addEventListener('click', function () {
+      try {
+        localStorage.setItem(KEY, 'declined');
+      } catch (e) {}
+      clearAnalyticsCookies();
+      overlay.style.display = 'none';
+      document.documentElement.style.overflow = '';
+    });
+  })();
+</script>

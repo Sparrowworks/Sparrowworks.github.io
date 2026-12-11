@@ -46,7 +46,11 @@ We also did not forget about audio - a new soundtrack has been added for this re
 
 ## Play the game
 The update can be experienced in full glory on our itch.io page. A widget will appear below that will let you play the game (opens a new page):
-<iframe frameborder="0" src="https://itch.io/embed/1698004?bg_color=e7fdff&amp;fg_color=222222&amp;link_color=fa5c5c&amp;border_color=96bfc2" width="552" height="167"><a href="https://sparrowworks.itch.io/alienaway">[NEW!] Alien Away! by Sparrowworks</a></iframe>
+
+<div class="embed-wrap">
+<iframe frameborder="0" data-src="https://itch.io/embed/1698004?bg_color=e7fdff&amp;fg_color=222222&amp;link_color=fa5c5c&amp;border_color=96bfc2" width="552" height="167"></iframe>
+<p class="embed-placeholder">This widget is hosted on itch.io and uses cookies. <a href="https://sparrowworks.itch.io/alienaway" target="_blank" rel="noopener">Open Alien Away! on itch.io</a>, or accept cookies (see "Cookie settings" in the footer) to play it here.</p>
+</div>
 
 ### We hope you will enjoy Alien Away! Thank you for your support!
 ### -SP4R0W, signing out
